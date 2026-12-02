@@ -1,4 +1,4 @@
-<!-- Generated from private documentation source. Do not edit directly. Source SHA256: 3a991601ee74dfba0f4cd0077c029ec8e0a780ab56cb325d4afb74b330ce3838 -->
+<!-- Generated from private documentation source. Do not edit directly. Source SHA256: 65b1a09b306fdeac349710e063a6a5931529cf1fc6740639cb1b4b2256184e22 -->
 
 # reindr
 
@@ -76,7 +76,7 @@ Add the repository marketplace and install its Reindr plugin:
 /plugin install reindr@nicodes
 ```
 
-Restart Claude Code, then ask it to build an interface or invoke `/reindr:interface`. The plugin includes a self-contained MCP runtime, session hook, interaction monitor, and research-preview channel declaration. See [`packages/claude/README.md`](https://github.com/nicodes/docs/blob/main/nicodes/reindr/history/readme-only-2026-10-29/reindr/packages/claude/README.md) for channel testing details.
+Restart Claude Code, then ask it to build an interface or invoke `/reindr:interface`. The plugin includes a self-contained MCP runtime, session hook, interaction monitor, and research-preview channel declaration.
 
 ## Use
 
