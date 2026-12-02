@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Give an agent session a live browser canvas made from editable HTML.">
+  <meta name="theme-color" content="#101419">
+  <meta property="og:title" content="Quickstart · Reindr">
+  <meta property="og:description" content="Give an agent session a live browser canvas made from editable HTML.">
+  <meta property="og:image" content="https://www.reindr.dev/assets/tests.png">
+  <title>Quickstart · Reindr</title>
+  <link rel="canonical" href="https://www.reindr.dev/start/">
+  <link rel="icon" href="../assets/reindr.svg">
+  <link rel="stylesheet" href="../assets/site.css">
+  <script src="../assets/site.js" defer></script>
+
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="masthead">
+    <div class="wrap masthead-inner">
+      <a class="brand" href="../" aria-label="Reindr home"><img src="../assets/reindr.svg" width="31" height="31" alt="">Reindr</a>
+      <nav class="navigation" aria-label="Main navigation"><a href="../start/" aria-current="page">Quickstart</a><a href="../docs/">Docs</a><a href="https://github.com/nicodes/reindr">GitHub</a></nav>
+    </div>
+  </header>
+  <main id="main">
+<div class="docs-layout wrap">
+  <aside class="on-page">
+    <nav aria-label="On this page">
+      <a href="#install">Install for OpenCode</a>
+      <a href="#first">Create a canvas</a>
+      <a href="#respond">Work from the browser panel</a>
+    </nav>
+  </aside>
+  <article class="article">
+    <h1 class="visually-hidden">Quickstart</h1>
+<section>
+  <h2 id="install">Install for OpenCode</h2>
+<p>Add the package to the plugin list in your project’s <code>opencode.json</code>. For every project, use <code>~/.config/opencode/opencode.json</code> instead. Keep any existing entries in the list.</p><div class="listing"><div class="listing-bar"><strong><span class="file-icon" aria-hidden="true"></span>opencode.json</strong><button type="button" class="copy" data-copy aria-label="Copy opencode.json" title="Copy" hidden></button></div><pre tabindex="0"><code>{
+  &quot;$schema&quot;: &quot;https://opencode.ai/config.json&quot;,
+  &quot;plugin&quot;: [&quot;@nicodes/reindr-opencode&quot;]
+}</code></pre></div><p>Restart OpenCode. It installs the adapter and its dependency during startup. The prototype was tested with OpenCode 1.18.22 and desktop Chromium.</p>
+</section>
+<section>
+  <h2 id="first">Create a canvas</h2>
+<p>Ask OpenCode to make an interface for the current session. For example, ask it to run the tests and show a dashboard with a button to run them again. The Reindr panel opens when the agent creates the canvas.</p><figure class="output"><img src="../assets/tests.png" width="1060" height="660" alt="Reindr’s session navigation and agent controls alongside a sample test dashboard" loading="lazy"></figure>
+</section>
+<section>
+  <h2 id="respond">Work from the browser panel</h2>
+<p>Use the canvas tabs to switch between views in the same session. The separate agent panel shows session history and lets you send a prompt. A button or form in the canvas can also send an interaction when you use it.</p><p>For Claude Code, see the <a href="../docs/#claude">marketplace setup</a>.</p>
+</section>
+
+  </article>
+</div>
+  </main>
+</body>
+</html>

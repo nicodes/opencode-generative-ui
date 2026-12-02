@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Give an agent session a live browser canvas made from editable HTML.">
+  <meta name="theme-color" content="#101419">
+  <meta property="og:title" content="Docs · Reindr">
+  <meta property="og:description" content="Give an agent session a live browser canvas made from editable HTML.">
+  <meta property="og:image" content="https://www.reindr.dev/assets/tests.png">
+  <title>Docs · Reindr</title>
+  <link rel="canonical" href="https://www.reindr.dev/docs/">
+  <link rel="icon" href="../assets/reindr.svg">
+  <link rel="stylesheet" href="../assets/site.css">
+  <script src="../assets/site.js" defer></script>
+
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="masthead">
+    <div class="wrap masthead-inner">
+      <a class="brand" href="../" aria-label="Reindr home"><img src="../assets/reindr.svg" width="31" height="31" alt="">Reindr</a>
+      <nav class="navigation" aria-label="Main navigation"><a href="../start/">Quickstart</a><a href="../docs/" aria-current="page">Docs</a><a href="https://github.com/nicodes/reindr">GitHub</a></nav>
+    </div>
+  </header>
+  <main id="main">
+<div class="docs-layout wrap">
+  <aside class="on-page">
+    <nav aria-label="On this page">
+      <details open><summary>Setup</summary><div class="on-page-subsections" role="group" aria-label="Setup topics"><a href="#setup">Configure the OpenCode adapter</a>
+<a href="#claude">Install the Claude Code marketplace plugin</a></div></details>
+      <details open><summary>Canvases</summary><div class="on-page-subsections" role="group" aria-label="Canvases topics"><a href="#canvases">Open separate named views</a>
+<a href="#reload">Edit and reload a view</a></div></details>
+      <details open><summary>Browser bridge</summary><div class="on-page-subsections" role="group" aria-label="Browser bridge topics"><a href="#bridge">Send a form to the session</a>
+<a href="#boundary">Build inside the canvas boundary</a></div></details>
+      <details open><summary>Templates</summary><div class="on-page-subsections" role="group" aria-label="Templates topics"><a href="#templates">Start from a saved view</a>
+<a href="#examples">Try a dashboard and a form</a></div></details>
+    </nav>
+  </aside>
+  <article class="article">
+    <h1 class="visually-hidden">Docs</h1>
+<section>
+  <h2 id="setup">Setup</h2>
+<div class="docs-sections">
+<section>
+  <h3 id="opencode">Configure the OpenCode adapter</h3>
+<p>The adapter is published as <a href="https://www.npmjs.com/package/@nicodes/reindr-opencode">@nicodes/reindr-opencode</a>. Add it once per OpenCode configuration and restart. The panel binds to loopback and ordinarily starts at port 7676. If that port is occupied, automatic startup tries the next port. Use the panel URL reported by Reindr.</p>
+</section>
+<section>
+  <h3 id="claude">Install the Claude Code marketplace plugin</h3>
+<p>Clone the repository and prepare its runtime files. Use the absolute path to that checkout when adding the marketplace.</p><div class="listing"><div class="listing-bar"><strong><span class="terminal-icon" aria-hidden="true"></span>Terminal</strong><button type="button" class="copy" data-copy aria-label="Copy commands" title="Copy" hidden></button></div><pre tabindex="0"><code>git clone https://github.com/nicodes/reindr.git
+cd reindr
+python3 scripts/prepare-runtime.py</code></pre></div><div class="listing"><div class="listing-bar"><strong><span class="terminal-icon" aria-hidden="true"></span>Terminal</strong><button type="button" class="copy" data-copy aria-label="Copy commands" title="Copy" hidden></button></div><pre tabindex="0"><code>/plugin marketplace add /absolute/path/to/reindr
+/plugin install reindr@nicodes</code></pre></div><p>Restart Claude Code and ask for an interface, or invoke <code>/reindr:interface</code>. The Claude adapter uses a single canvas for each session.</p>
+</section>
+</div>
+</section>
+<section>
+  <h2 id="canvases">Canvases</h2>
+<div class="docs-sections">
+<section>
+  <h3 id="tabs">Open separate named views</h3>
+<p>In OpenCode, <code>reindr_open</code> selects or creates a named canvas. Use the returned file path for edits. Reopening the same ID preserves its contents and initial title.</p><div class="listing"><div class="listing-bar"><strong><span class="file-icon" aria-hidden="true"></span>OpenCode tool calls</strong><button type="button" class="copy" data-copy aria-label="Copy OpenCode tool calls" title="Copy" hidden></button></div><pre tabindex="0"><code>reindr_open({ canvasID: &quot;tests&quot;, title: &quot;Test run&quot; })
+reindr_open({ canvasID: &quot;report&quot;, title: &quot;Report options&quot; })</code></pre></div>
+</section>
+<section>
+  <h3 id="reload">Edit and reload a view</h3>
+<p>Use normal file tools to edit the HTML. Reindr watches canvas files and reloads the current view after writes. It tries to retain fields and scroll position when matching controls still exist. The file and title survive a runtime restart; transient browser drafts can reset on reload.</p><figure class="output"><img src="../assets/report.png" width="1060" height="660" alt="The Report options canvas tab with a form, beside the same OpenCode session controls" loading="lazy"></figure>
+</section>
+</div>
+</section>
+<section>
+  <h2 id="bridge">Browser bridge</h2>
+<div class="docs-sections">
+<section>
+  <h3 id="submit">Send a form to the session</h3>
+<p>In an OpenCode canvas, call <code>opencode.submit()</code> from a user click or form submission. Send a prompt and optional JSON data. Reindr routes the interaction to the owning session and queues it while the agent is busy.</p><div class="listing"><div class="listing-bar"><strong><span class="file-icon" aria-hidden="true"></span>report.html</strong><button type="button" class="copy" data-copy aria-label="Copy report.html" title="Copy" hidden></button></div><pre tabindex="0"><code>&lt;form&gt;
+  &lt;label&gt;Report title &lt;input name=&quot;title&quot; required&gt;&lt;/label&gt;
+  &lt;button&gt;Send&lt;/button&gt;
+&lt;/form&gt;
+&lt;script&gt;
+  document.querySelector(&quot;form&quot;).addEventListener(&quot;submit&quot;, event =&gt; {
+    event.preventDefault();
+    opencode.submit({
+      prompt: &quot;Prepare a report&quot;,
+      data: { title: event.currentTarget.elements.title.value }
+    });
+  });
+&lt;/script&gt;</code></pre></div>
+</section>
+<section>
+  <h3 id="boundary">Build inside the canvas boundary</h3>
+<figure class="diagram"><figcaption>How an interaction travels</figcaption><ol class="flow"><li><strong>Canvas</strong><span>Sandboxed HTML</span></li><li class="focus-node"><strong>Click</strong><span>User activates an action</span></li><li><strong>Panel</strong><span>Checks and routes the request</span></li><li><strong>Session</strong><span>Agent receives the prompt</span></li></ol></figure><p>Use inline styles and scripts by default. Reindr renders generated HTML in a sandbox. The session navigator and agent controls belong to the trusted panel. Canvas interactions use the narrow browser bridge.</p>
+</section>
+</div>
+</section>
+<section>
+  <h2 id="templates">Templates</h2>
+<div class="docs-sections">
+<section>
+  <h3 id="saved">Start from a saved view</h3>
+<p>In OpenCode, use <code>template: "reindr-loading.html"</code> when opening a new canvas to show a loading view. The authenticated landing panel’s Templates tab previews saved templates. See the <a href="https://github.com/nicodes/reindr#saved-templates">repository guide</a> for the storage locations and limits.</p>
+</section>
+<section>
+  <h3 id="examples">Try a dashboard and a form</h3>
+<p>Start with a status canvas that reports test results. Use a second canvas to collect report options. Keep a stable ID for each so the agent can update one without replacing the other.</p>
+</section>
+</div>
+</section>
+
+  </article>
+</div>
+  </main>
+</body>
+</html>
